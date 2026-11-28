@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta property="og:url" content="https://donpercha.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ventanas de Aluminio y Vidrio" />
+    <meta property="og:description" content="Construcciones sobre medida servicio profecional" />
+    <meta property="og:image" content="https://donpercha.com/images/portada.jpg" />
+  
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.84.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://donpercha.com/images/donpercha_image.jpg">
+    <title>DonPercha.com</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.0/examples/sign-in/">
+    <link href="../bootstrap-5.0.2-examples/assets/dist/css/bootstrap.min.css" rel="stylesheet">
+     <!-- Custom styles for this template -->
+    <link href="../bootstrap-5.0.2-examples/carousel/carousel.css" rel="stylesheet">
+  
+    
+
+    <!-- Bootstrap core CSS -->
+<link rel="stylesheet" href="../bootstrap-5.0.2-examples/assets/dist/css/bootstrap.min.css">
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+
+    
+   
+  </head>
+  <body class="text-center">
+  <header>
+
+</header>
+ 
+ <div>
+<main class="d-flex flex-column align-items-center w-100">
+
+  <form>
+    <img class="mb-4" src="/images/donpercha_image.jpg" alt="" width="200" height="150" style="border-radius: 50px;">
+    <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
+
+    <div class="form-floating">
+      <input type="text" class="form-control" id="username" placeholder="name@example.com">
+      <label for="username">Email address</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" class="form-control" id="password" placeholder="Password">
+      <label for="password">Password</label>
+    </div>
+
+    <div class="checkbox mb-3">
+      <label>
+        <input type="checkbox" value="remember-me"> Remember me
+      </label>
+    </div>
+    <button onclick="login()" class="w-100 btn btn-lg btn-primary">Sign in</button>
+    <a href="https://donpercha.com/index.html">regresar</a>
+    <p class="mt-5 mb-3 text-muted">&copy; 29/6/2025</p>
+  </form>
+</main>
+
+</div>
+
+    <script>
+    const users = [
+      { username: 'admin', password: '1234' },
+      { username: 'user', password: 'abcd' }
+    ];
+
+    function login() {
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      const user = users.find(user => user.username === u && user.password === p);
+
+      if (user) {
+        // Puedes guardar algo en localStorage si necesitas
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        window.open("../dashboard.html", "_blank"); // Redirección
+      } else {
+        document.getElementById('status').textContent = 'Credenciales incorrectas';
+      }
+    }
+  </script> 
+  <script src="../js/preload-components.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../main.js"></script>
+  <script src="../js/vidriero.js"></script>
+  </body>
+</html>
