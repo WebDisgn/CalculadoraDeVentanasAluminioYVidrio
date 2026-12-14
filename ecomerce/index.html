@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archkiln — Objects for the hour after sunset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header" id="site-header"></header>
+
+<div class="shell">
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<aside class="cart-drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+<aside class="mobile-nav-drawer" id="mobile-nav" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title" hidden></aside>
+<aside class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" hidden></aside>
+<div class="zoom-dialog" id="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoom-title" hidden></div>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+<div class="sr-only" id="route-announcer" aria-live="polite"></div>
+
+<script src="index.js"></script>
+</body>
+</html>
