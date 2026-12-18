@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donpercha.com – Tienda</title>
+<meta name="claude:search" content="Tienda en línea de Donpercha.com que vende vidrios, techos, puertas, ventanas y accesorios. Tiene menú de navegación, carrusel de destacados, catálogo con filtros, ficha de detalle de cada producto, carrito, formas de pago (transferencia, depósito, efectivo y tarjeta) y pedido por WhatsApp. Diseño en azul eléctrico, azul marino y blanco, adaptable a móvil.">
+<style>
+:root{--navy:#0a1f44;--blue:#1f4bff;--white:#fff;--bg:#f3f6fd;--card:#fff;--text:#0a1f44;--muted:#5b6b8c;--line:#dfe6f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07142e;--card:#0f2550;--text:#fff;--muted:#a9b8d9;--line:#21386b}}
+:root[data-theme="dark"]{--bg:#07142e;--card:#0f2550;--text:#fff;--muted:#a9b8d9;--line:#21386b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.5px}.logo span{color:#4d7bff}
+.cartbtn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.cartbtn b{background:#fff;color:var(--blue);border-radius:999px;padding:1px 8px;margin-left:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 5vw 60px}
+.carousel{position:relative;overflow:hidden;border-radius:18px;background:var(--navy)}
+.track{display:flex;transition:transform .5s ease}
+.slide{min-width:100%;position:relative;aspect-ratio:8/3;min-height:240px;color:#fff;display:flex;align-items:flex-end;background:var(--navy);overflow:hidden}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .cap{position:relative;width:100%;padding:60px 6% 42px;background:linear-gradient(0deg,rgba(10,31,68,.92),rgba(10,31,68,0))}
+.slide h2{margin:0 0 6px;font-size:clamp(1.3rem,4vw,2.2rem)}.slide p{margin:0 0 14px;opacity:.9}
+.slide .big{font-size:clamp(3.5rem,12vw,6.5rem)}
+.btn{background:#fff;color:var(--blue);border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.prev{left:8px}.next{right:8px}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}.dots i.on{background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card .ico{font-size:3rem;text-align:center;background:var(--bg);border-radius:10px;padding:12px}
+.card h3{margin:4px 0 0;font-size:1rem}.card small{color:var(--muted)}
+.price{font-weight:800;color:var(--blue);font-size:1.15rem}
+.add{margin-top:auto;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.add:active,.cartbtn:active{transform:scale(.97)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--navy);color:#fff}
+.dh button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.items{flex:1;overflow:auto;padding:12px 16px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .ico{font-size:1.8rem}.row div.t{flex:1;font-size:.92rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.foot{padding:16px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:10px}
+.wa{width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1rem;cursor:pointer}
+.wa:disabled{opacity:.5;cursor:not-allowed}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}.veil.open{display:block}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.card{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(31,75,255,.18);outline:none}
+.more{color:var(--blue);font-size:.85rem;font-weight:600}
+.mveil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none}.mveil.open{display:block}
+.modal{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;transition:.2s;width:min(720px,94vw);max-height:90vh;display:flex;flex-direction:column;background:var(--card);color:var(--text);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.mbody{overflow:auto;flex:1}
+.mclose{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2}
+.mhead{display:flex;gap:16px;align-items:center;padding:24px 22px;background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff}
+.mhead h2{margin:6px 0}
+.mclose{background:rgba(10,31,68,.75)}
+.mact .wa{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pay article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:16px}
+.pay b{display:block;margin-bottom:4px}.pay p{margin:0;color:var(--muted);font-size:.9rem}
+.acct{margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;padding:18px}
+.acct h3{margin:0 0 10px;color:#fff}
+.ar{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:.95rem}
+.acct .ar{border-bottom:1px solid rgba(255,255,255,.15)}.acct .ar span:first-child{opacity:.75}.ar b{text-align:right;word-break:break-all}
+.copyb{margin-top:12px;background:#fff;color:var(--blue);border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+.foot{max-height:55vh;overflow:auto}
+.pm{margin-bottom:12px}.pm label{display:block;font-weight:700;margin-bottom:6px;font-size:.9rem}
+.pm select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem}
+.pminfo{margin-top:8px;font-size:.85rem;color:var(--muted);line-height:1.5}.pminfo .ar{padding:3px 0}.pminfo .ar b{color:var(--text)}
+.card .ph{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--bg)}.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.row .th{width:52px;height:52px;border-radius:8px;overflow:hidden;flex:none;background:var(--bg)}.row .th img{width:100%;height:100%;object-fit:cover;display:block}
+.gal{background:var(--bg)}.gal>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:8px;overflow-x:auto}.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid var(--line);flex:none}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:.8rem}
+.mprice{font-size:1.4rem;font-weight:800}.mprice small{font-weight:400;opacity:.85}
+.mcont{padding:18px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.mcont p{line-height:1.6;margin:0}
+.mcont h4{margin:18px 0 8px;color:var(--blue)}
+.mcont ul{margin:0;padding-left:20px;line-height:1.7}
+.spec{width:100%;border-collapse:collapse}.spec td{padding:8px 10px;border-bottom:1px solid var(--line);font-size:.92rem}.spec td:first-child{color:var(--muted);width:40%}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.mact .add{margin:0;padding:12px 18px}.mact .wa{width:auto;padding:12px 18px}
+@media(max-width:560px){.modal{top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:18px 18px 0 0;transform:translateY(100%)}.modal.open{transform:none}.mhead .big{font-size:3.5rem}}
+nav{display:flex;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+.hright{display:flex;align-items:center;gap:8px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+@media(max-width:760px){.burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:8px 5vw 14px;border-top:1px solid rgba(255,255,255,.15)}nav.open{display:flex}}
+.sec{margin-top:36px}
+.sec h2{margin:0 0 6px;font-size:1.5rem}.sec>p{color:var(--muted);margin:0 0 14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.svc .si{aspect-ratio:16/10;background:var(--bg)}.svc .si img{width:100%;height:100%;object-fit:cover;display:block}
+.svc .st{padding:14px 16px 16px}
+.svc b{display:block;margin:0 0 4px}.svc p{margin:0;color:var(--muted);font-size:.9rem}
+footer{background:var(--navy);color:#fff;padding:34px 5vw 18px}
+.fgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer h4{margin:0 0 10px;color:#4d7bff}
+footer a{color:#fff;text-decoration:none;display:block;padding:3px 0;opacity:.9}
+footer a:hover{opacity:1;text-decoration:underline}
+footer p{margin:0 0 8px;opacity:.85;font-size:.92rem}
+.copy{max-width:1100px;margin:22px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:.82rem;opacity:.75;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--blue);color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Don<span>percha</span>.com</div>
+  <nav id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#pagos">Formas de pago</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="hright">
+    <button class="cartbtn" id="openCart">🛒 Carrito<b id="count">0</b></button>
+    <button class="burger" id="burger" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="carousel" id="inicio" aria-label="Ofertas destacadas">
+    <div class="track" id="track"></div>
+    <button class="arrow prev" id="prev" aria-label="Anterior">‹</button>
+    <button class="arrow next" id="next" aria-label="Siguiente">›</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="sec" id="productos">
+    <h2>Nuestros productos</h2>
+    <p>Vidrios, techos y accesorios. Arma tu pedido y cotiza por WhatsApp.</p>
+    <div class="filters" id="filters"></div>
+    <section class="grid" id="grid"></section>
+  </section>
+
+  <section class="sec" id="servicios">
+    <h2>Servicios</h2>
+    <p>Todo para tu obra, hogar o negocio.</p>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <section class="sec" id="pagos">
+    <h2>Formas de pago</h2>
+    <p>Elige cómo quieres pagar. Al enviar tu pedido por WhatsApp te confirmamos el total.</p>
+    <div class="pay" id="payList"></div>
+    <div class="acct" id="acct"></div>
+  </section>
+
+  <section class="sec" id="nosotros">
+    <h2>Sobre Donpercha.com</h2>
+    <p>Somos una empresa dedicada a la venta de vidrios, techos y accesorios. Te asesoramos para que elijas el material adecuado para tu proyecto y te cotizamos por WhatsApp.</p>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="fgrid">
+    <div><div class="logo">Don<span>percha</span>.com</div><p>Vidrios, techos y accesorios para tu hogar o negocio.</p></div>
+    <div><h4>Enlaces</h4><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#servicios">Servicios</a><a href="#pagos">Formas de pago</a><a href="#nosotros">Nosotros</a></div>
+    <div><h4>Contacto</h4><p>Cotizaciones y pedidos por WhatsApp</p><a data-wa href="#contacto">💬 +593 98 029 2129</a></div>
+  </div>
+  <div class="copy">© 2026 Donpercha.com · Todos los derechos reservados</div>
+</footer>
+<a class="fab" data-wa href="#contacto">💬 Cotizar</a>
+
+<div class="mveil" id="mveil"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <button class="mclose" id="mclose" aria-label="Cerrar">×</button>
+  <div class="mbody" id="mbody"></div>
+</div>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="dh"><strong>Tu carrito</strong><button id="closeCart" aria-label="Cerrar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="pm"><label for="pmSel">Método de pago</label><select id="pmSel"></select><div class="pminfo" id="pmInfo"></div></div>
+    <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="wa" id="send" disabled>Pedir por WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+/* ====== CONFIGURACIÓN: edita aquí ====== */
+const CONFIG = { brand:"Donpercha.com", whatsapp:"593980292129", currency:"$" };
+
+/* Para agregar productos, solo añade un objeto al arreglo.
+   destacado:true => aparece en el carrusel. */
+const PRODUCTS = [
+  {id:1,  nombre:"Vidrio templado 6mm",   categoria:"Vidrios",    precio:45,   unidad:"m²",     imagen:"https://picsum.photos/seed/dp-vidrio1/{w}/{h}", destacado:true,  descripcion:"Resistente, cortado a medida",
+    info:"Vidrio sometido a un tratamiento térmico que lo hace mucho más resistente que el vidrio común. Ideal para puertas, divisiones de baño, mamparas, barandas y ventanas.",
+    caracteristicas:["Hasta 5 veces más resistente que el vidrio común","Si se rompe, se fragmenta en piezas pequeñas y poco cortantes","Cortado y perforado a la medida que necesites","Resiste cambios de temperatura"],
+    especificaciones:{"Espesor":"6 mm","Acabado":"Transparente, bordes pulidos","Venta por":"Metro cuadrado (m²)","Uso":"Puertas, divisiones, ventanas, barandas"}},
+  {id:2,  nombre:"Vidrio laminado",       categoria:"Vidrios",    precio:60,   unidad:"m²",     imagen:"https://picsum.photos/seed/dp-vidrio2/{w}/{h}", destacado:false, descripcion:"Seguridad y aislamiento",
+    info:"Formado por dos láminas de vidrio unidas con una película intermedia. Si se rompe, los fragmentos quedan adheridos, lo que da más seguridad y mejor aislamiento del ruido.",
+    caracteristicas:["Los fragmentos quedan pegados a la película al romperse","Reduce el ruido exterior","Mayor protección contra intrusión","Filtra gran parte de los rayos UV"],
+    especificaciones:{"Composición":"2 láminas de vidrio + película intermedia","Acabado":"Transparente","Venta por":"Metro cuadrado (m²)","Uso":"Fachadas, techos de vidrio, ventanas de seguridad"}},
+  {id:3,  nombre:"Espejo decorativo",     categoria:"Vidrios",    precio:30,   unidad:"m²",     imagen:"https://picsum.photos/seed/dp-espejo/{w}/{h}", destacado:false, descripcion:"Baños, salas y closets",
+    info:"Espejo de reflejo nítido para baños, salas, dormitorios, closets y locales comerciales. Se corta a la medida y puede llevar bordes pulidos o biselados.",
+    caracteristicas:["Reflejo nítido y sin deformaciones","Corte a la medida","Bordes pulidos o biselados bajo pedido","Buena resistencia a la humedad con una instalación correcta"],
+    especificaciones:{"Espesor":"3 a 4 mm (referencial)","Acabado":"Borde pulido","Venta por":"Metro cuadrado (m²)","Uso":"Baños, closets, salas, locales"}},
+  {id:4,  nombre:"Puerta de vidrio",      categoria:"Puertas y ventanas", precio:180, unidad:"unidad", imagen:"https://picsum.photos/seed/dp-puerta/{w}/{h}", destacado:true,  descripcion:"Templado con herrajes",
+    info:"Puerta de vidrio templado fabricada a la medida de tu vano, con sus herrajes. Aporta amplitud y luz natural a oficinas, locales y viviendas.",
+    caracteristicas:["Vidrio templado de seguridad","Incluye herrajes (confirmar modelo al cotizar)","Fabricación a la medida del vano","Asesoría para la instalación"],
+    especificaciones:{"Vidrio":"Templado","Venta por":"Unidad","Medidas":"A la medida (consultar)","Uso":"Oficinas, locales, viviendas"}},
+  {id:5,  nombre:"Ventana de aluminio",   categoria:"Puertas y ventanas", precio:95,  unidad:"unidad", imagen:"https://picsum.photos/seed/dp-ventana/{w}/{h}", destacado:false, descripcion:"Corrediza con vidrio",
+    info:"Ventana con marco de aluminio y vidrio, de sistema corredizo. Liviana, de poco mantenimiento y buena durabilidad.",
+    caracteristicas:["Marco de aluminio resistente a la corrosión","Apertura corrediza que ahorra espacio","Poco mantenimiento","Medidas y colores de perfil a consultar"],
+    especificaciones:{"Marco":"Aluminio","Sistema":"Corredizo","Venta por":"Unidad","Medidas":"A la medida (consultar)"}},
+  {id:6,  nombre:"Policarbonato alveolar",categoria:"Techos",     precio:28,   unidad:"m²",     imagen:"https://picsum.photos/seed/dp-policarbonato/{w}/{h}", destacado:true,  descripcion:"Techos y cubiertas livianas",
+    info:"Plancha de policarbonato con celdas internas, liviana y translúcida. Muy usada en techos de patios, cocheras, invernaderos y pérgolas.",
+    caracteristicas:["Muy liviana y fácil de instalar","Deja pasar la luz natural","Resistente a los golpes","Aísla mejor que una lámina simple","Protección UV según el tipo (consultar)"],
+    especificaciones:{"Tipo":"Alveolar","Venta por":"Metro cuadrado (m²)","Espesores":"Varios (consultar)","Uso":"Patios, cocheras, pérgolas, invernaderos"}},
+  {id:7,  nombre:"Plancha de zinc",       categoria:"Techos",     precio:12,   unidad:"m²",     imagen:"https://picsum.photos/seed/dp-zinc/{w}/{h}", destacado:false, descripcion:"Duradera y económica",
+    info:"Plancha metálica galvanizada para cubiertas. Una opción económica y duradera para techos de viviendas, bodegas y galpones.",
+    caracteristicas:["Económica y de larga duración","Resistente a la intemperie","Liviana, se apoya en una estructura simple","Varios largos disponibles (consultar)"],
+    especificaciones:{"Material":"Acero galvanizado","Venta por":"Metro cuadrado (m²)","Uso":"Techos de viviendas, bodegas, galpones"}},
+  {id:8,  nombre:"Bisagra de piso",       categoria:"Accesorios", precio:35,   unidad:"unidad", imagen:"https://picsum.photos/seed/dp-bisagra/{w}/{h}", destacado:false, descripcion:"Para puertas de vidrio",
+    info:"Bisagra de piso para puertas de vidrio templado. Permite que la puerta gire con suavidad y soporta el peso del vidrio.",
+    caracteristicas:["Giro suave y estable","Pensada para puertas de vidrio templado","Acabado resistente al desgaste","Se instala en el piso y en la parte superior (según modelo)"],
+    especificaciones:{"Venta por":"Unidad","Uso":"Puertas de vidrio templado","Acabado":"Acero (consultar modelo)","Capacidad":"Según modelo (consultar)"}},
+  {id:9,  nombre:"Manija para vidrio",    categoria:"Accesorios", precio:22,   unidad:"par",    imagen:"https://picsum.photos/seed/dp-manija/{w}/{h}", destacado:false, descripcion:"Acero inoxidable",
+    info:"Manija de acero inoxidable para puertas de vidrio, de buen agarre y aspecto moderno. Se vende por par, para ambos lados de la puerta.",
+    caracteristicas:["Acero inoxidable resistente a la oxidación","Se instala a ambos lados de la puerta","Diseño moderno","Fácil de limpiar"],
+    especificaciones:{"Material":"Acero inoxidable","Venta por":"Par","Uso":"Puertas de vidrio templado"}},
+  {id:10, nombre:"Silicón estructural",   categoria:"Accesorios", precio:6.5,  unidad:"tubo",   imagen:"https://picsum.photos/seed/dp-silicon/{w}/{h}", destacado:false, descripcion:"Sellado y pegado de vidrio",
+    info:"Silicón de alta adherencia para sellar y pegar vidrio, aluminio y otros materiales. Ayuda a evitar filtraciones de agua y aire.",
+    caracteristicas:["Alta adherencia a vidrio y aluminio","Flexible y resistente a la humedad","Sirve para sellar uniones y juntas","El secado depende de las condiciones ambientales"],
+    especificaciones:{"Presentación":"Tubo","Venta por":"Tubo","Uso":"Sellado y pegado de vidrio y aluminio"}},
+  {id:11, nombre:"Jamba Metalica Para Puerta Batiente",   categoria:"Cerrajeria", precio:40.0,  unidad:"par+cabezal",   imagen:"../images/perfil.jpg", destacado:false, descripcion:"Jampas metalicas",
+    info:"fabricado tool galvanizado 1.16mm.",
+    caracteristicas:["Jampas metalicas para puertas y acabados, Mayor durabilidad y estilo"],
+    especificaciones:{"Presentación":"Juego 3","Venta por":"unidad","Uso":"Puertas Metalicas doble cara etc"}} 
+];
+/* Formas de pago: edita los datos de la cuenta aquí. conCuenta=true muestra los datos bancarios. */
+const PAGOS = {
+  metodos:[
+    {id:"transferencia", nombre:"Transferencia", texto:"Transfiere a nuestra cuenta y envía el comprobante por WhatsApp.", conCuenta:true},
+    {id:"deposito",      nombre:"Depósito",      texto:"Deposita en ventanilla o cajero y envía la foto del comprobante.", conCuenta:true},
+    {id:"efectivo",      nombre:"Efectivo",      texto:"Pagas en efectivo al retirar o al recibir tu pedido.", conCuenta:false},
+    {id:"tarjeta",       nombre:"Tarjeta",       texto:"Débito o crédito. Coordinamos el cobro por WhatsApp.", conCuenta:false}
+  ],
+  cuenta:{
+    "Banco":"Nombre del banco",
+    "Tipo de cuenta":"Ahorros",
+    "Número de cuenta":"0000000000",
+    "Titular":"Nombre del titular",
+    "Cédula o RUC":"0000000000"
+  }
+};
+/* Servicios: agrega o quita objetos. imagen = ruta de la foto. */
+const SERVICIOS = [
+  {titulo:"Vidrios a medida",       texto:"Templado, laminado, espejos y más.",        imagen:"https://picsum.photos/seed/dp-serv1/{w}/{h}"},
+  {titulo:"Techos y cubiertas",     texto:"Policarbonato, zinc y teja.",                 imagen:"https://picsum.photos/seed/dp-serv2/{w}/{h}"},
+  {titulo:"Accesorios y herrajes",  texto:"Bisagras, rieles, manijas y silicones.",      imagen:"https://picsum.photos/seed/dp-serv3/{w}/{h}"},
+  {titulo:"Asesoría",              texto:"Te ayudamos a elegir el material correcto.",  imagen:"https://picsum.photos/seed/dp-serv4/{w}/{h}"}
+];
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+const money = n => CONFIG.currency + n.toFixed(2);
+let cart = {};      // {id: cantidad}
+let filtro = "Todos";
+let slide = 0, timer;
+
+try { cart = JSON.parse(localStorage.getItem("dp_cart") || "{}"); } catch(e) { cart = {}; }
+const save = () => { try { localStorage.setItem("dp_cart", JSON.stringify(cart)); } catch(e) {} };
+
+/* Carrusel */
+const feat = PRODUCTS.filter(p => p.destacado);
+$("track").innerHTML = feat.map(p => `
+  <div class="slide">${imgTag(pic(p), p.nombre, 1600, 600)}<div class="cap"><h2>${p.nombre}</h2><p>${p.descripcion} · ${money(p.precio)}</p>
+  <button class="btn" style="margin-right:8px" onclick="openP(${p.id})">Ver detalles</button><button class="btn" onclick="add(${p.id})">Agregar</button></div></div>`).join("");
+$("dots").innerHTML = feat.map((_, i) => `<i onclick="go(${i})"></i>`).join("");
+function go(i){
+  slide = (i + feat.length) % feat.length;
+  $("track").style.transform = `translateX(-${slide * 100}%)`;
+  [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === slide));
+  clearInterval(timer); timer = setInterval(() => go(slide + 1), 5000);
+}
+$("prev").onclick = () => go(slide - 1);
+$("next").onclick = () => go(slide + 1);
+
+/* Catálogo */
+function renderFilters(){
+  const cats = ["Todos", ...new Set(PRODUCTS.map(p => p.categoria))];
+  $("filters").innerHTML = cats.map(c => `<button class="chip ${c === filtro ? "on" : ""}" onclick="setF('${c}')">${c}</button>`).join("");
+}
+function setF(c){ filtro = c; renderFilters(); renderGrid(); }
+function renderGrid(){
+  $("grid").innerHTML = PRODUCTS.filter(p => filtro === "Todos" || p.categoria === filtro).map(p => `
+    <article class="card" tabindex="0" onclick="openP(${p.id})" onkeydown="if(event.key==='Enter')openP(${p.id})"><div class="ph">${imgTag(pic(p), p.nombre, 800, 600)}</div><h3>${p.nombre}</h3><small>${p.descripcion}</small><span class="more">Ver detalles →</span>
+    <div class="price">${money(p.precio)}<small> / ${p.unidad}</small></div><button class="add" onclick="event.stopPropagation();add(${p.id})">Agregar</button></article>`).join("");
+}
+
+/* Carrito */
+function add(id){ cart[id] = (cart[id] || 0) + 1; save(); renderCart(); }
+function chg(id, d){ cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; save(); renderCart(); }
+function renderCart(){
+  const ids = Object.keys(cart).filter(id => PRODUCTS.some(p => p.id == id));
+  let total = 0, n = 0;
+  $("items").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id), q = cart[id];
+    total += p.precio * q; n += q;
+    return `<div class="row"><div class="th">${imgTag(pic(p), p.nombre, 120, 120)}</div><div class="t"><b>${p.nombre}</b><br>${money(p.precio)}</div>
+    <div class="qty"><button onclick="chg(${p.id},-1)">−</button><span>${q}</span><button onclick="chg(${p.id},1)">+</button></div></div>`;
+  }).join("") : '<div class="empty">Tu carrito está vacío</div>';
+  $("total").textContent = money(total);
+  $("count").textContent = n;
+  $("send").disabled = !n;
+}
+function openC(o){ $("drawer").classList.toggle("open", o); $("veil").classList.toggle("open", o); }
+$("openCart").onclick = () => openC(true);
+$("closeCart").onclick = $("veil").onclick = () => openC(false);
+
+/* Enviar a WhatsApp */
+$("send").onclick = () => {
+  let total = 0;
+  const lines = Object.keys(cart).map(id => {
+    const p = PRODUCTS.find(x => x.id == id); if (!p) return "";
+    const sub = p.precio * cart[id]; total += sub;
+    return `• ${cart[id]} x ${p.nombre} – ${money(sub)}`;
+  }).filter(Boolean);
+  const msg = `Hola ${CONFIG.brand}, quiero hacer este pedido:\n${lines.join("\n")}\nTotal: ${money(total)}\nMétodo de pago: ${curPm().nombre}${curPm().conCuenta ? " (te envío el comprobante)" : ""}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+/* Imágenes: si la foto no existe, se muestra un placeholder de marca */
+/* Ruta por defecto de cada producto: img/productos/<id>.jpg (o usa el campo imagen / imagenes) */
+function pic(p){ return p.imagen || `img/productos/${p.id}.jpg`; }
+function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function ph(t){
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1f4bff"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/><polygon points="120,0 260,0 140,400 0,400" fill="#fff" opacity=".08"/><polygon points="300,0 340,0 220,400 180,400" fill="#fff" opacity=".06"/><text x="320" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">${esc(t)}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(s);
+}
+function sized(src, w, h){ return String(src).replace("{w}", w).replace("{h}", h); }
+function imgTag(src, alt, w, h){ return `<img src="${sized(src, w, h)}" width="${w}" height="${h}" alt="${esc(alt)}" onerror="this.onerror=null;this.src=ph(this.alt)">`; }
+
+$("svc").innerHTML = SERVICIOS.map(s => `<article><div class="si">${imgTag(s.imagen, s.titulo, 800, 500)}</div><div class="st"><b>${s.titulo}</b><p>${s.texto}</p></div></article>`).join("");
+
+/* Pagos */
+const acctRows = () => Object.entries(PAGOS.cuenta).map(([k, v]) => `<div class="ar"><span>${k}</span><b>${v}</b></div>`).join("");
+const acctText = () => Object.entries(PAGOS.cuenta).map(([k, v]) => `${k}: ${v}`).join("\n");
+const curPm = () => PAGOS.metodos.find(x => x.id === $("pmSel").value);
+$("payList").innerHTML = PAGOS.metodos.map(m => `<article><b>${m.nombre}</b><p>${m.texto}</p></article>`).join("");
+$("acct").innerHTML = `<h3>Datos para transferencia o depósito</h3>${acctRows()}<button class="copyb" id="copyAcct">Copiar datos de la cuenta</button>`;
+$("copyAcct").onclick = () => {
+  try {
+    navigator.clipboard.writeText(acctText()).then(() => {
+      $("copyAcct").textContent = "Datos copiados";
+      setTimeout(() => { $("copyAcct").textContent = "Copiar datos de la cuenta"; }, 2000);
+    }).catch(() => {});
+  } catch (e) {}
+};
+$("pmSel").innerHTML = PAGOS.metodos.map(m => `<option value="${m.id}">${m.nombre}</option>`).join("");
+function renderPm(){ const m = curPm(); $("pmInfo").innerHTML = m.conCuenta ? `${m.texto}${acctRows()}` : m.texto; }
+$("pmSel").onchange = renderPm; renderPm();
+
+/* Modal de producto */
+let mQty = 1;
+function openP(id){
+  const p = PRODUCTS.find(x => x.id == id); if (!p) return;
+  mQty = 1;
+  const imgs = (p.imagenes && p.imagenes.length) ? p.imagenes : [pic(p)];
+  const thumbs = imgs.length > 1 ? `<div class="thumbs">${imgs.map((s, i) => `<img src="${sized(s, 128, 96)}" data-s="${s}" width="64" height="48" alt="${p.nombre} ${i + 1}" onclick="document.getElementById('gmain').src=sized(this.dataset.s, 1200, 750)" onerror="this.onerror=null;this.src=ph(this.alt)">`).join("")}</div>` : "";
+  const gallery = `<div class="gal"><img id="gmain" src="${sized(imgs[0], 1200, 750)}" width="1200" height="750" alt="${p.nombre}" onerror="this.onerror=null;this.src=ph(this.alt)">${thumbs}</div>`;
+  const car = (p.caracteristicas || []).map(c => `<li>${c}</li>`).join("");
+  const spec = Object.entries(p.especificaciones || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+  $("mbody").innerHTML = `
+    ${gallery}<div class="mhead"><div><span class="tag">${p.categoria}</span><h2 id="mtitle">${p.nombre}</h2>
+    <div class="mprice">${money(p.precio)} <small>/ ${p.unidad}</small></div></div></div>
+    <div class="mcont"><p>${p.info || p.descripcion}</p>
+    ${car ? `<h4>Características</h4><ul>${car}</ul>` : ""}
+    ${spec ? `<h4>Especificaciones</h4><table class="spec">${spec}</table>` : ""}
+    <div class="mact"><div class="qty"><button onclick="mq(-1)">−</button><span id="mqty">1</span><button onclick="mq(1)">+</button></div>
+    <button class="add" onclick="addM(${p.id})">Agregar al carrito</button>
+    <button class="wa" onclick="askWA(${p.id})">Cotizar por WhatsApp</button></div></div>`;
+  $("modal").classList.add("open"); $("mveil").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("mbody").scrollTop = 0;
+}
+function closeP(){ $("modal").classList.remove("open"); $("mveil").classList.remove("open"); document.body.style.overflow = ""; }
+function mq(d){ mQty = Math.max(1, mQty + d); $("mqty").textContent = mQty; }
+function addM(id){ cart[id] = (cart[id] || 0) + mQty; save(); renderCart(); closeP(); openC(true); }
+function askWA(id){
+  const p = PRODUCTS.find(x => x.id == id);
+  const msg = `Hola ${CONFIG.brand}, quisiera cotizar: ${mQty} x ${p.nombre} (${p.unidad}) – ${money(p.precio * mQty)}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+$("mclose").onclick = $("mveil").onclick = closeP;
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeP(); openC(false); } });
+
+const nav = $("nav");
+$("burger").onclick = () => nav.classList.toggle("open");
+nav.addEventListener("click", e => { if (e.target.tagName === "A") nav.classList.remove("open"); });
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent("Hola Donpercha.com, quisiera una cotización");
+  a.target = "_blank";
+});
+
+renderFilters(); renderGrid(); renderCart(); go(0);
+</script>
+</body>
+</html>
